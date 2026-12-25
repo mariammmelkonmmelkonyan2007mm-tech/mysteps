@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Steps</title>
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --card: #ffffff;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
+      --text: #2b1b3d;
+      --muted: #7c6992;
+      --border: #f3d9eb;
+    }
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(160deg, #fff5fa, #f5efff);
+      color: var(--text);
+      padding: 20px;
+    }
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
+}
+h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+p.sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+.row { display: flex; gap: 8px; margin-bottom: 14px; }
+input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  outline: none;
+}
+input:focus { border-color: var(--purple); }
+button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+.dream {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.dream-title { font-weight: bold; font-size: 16px; margin-bottom: 8px; }
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 6px 0;
+}
+.done { text-decoration: line-through; color: var(--muted); }
+.small-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+  margin-top: 8px;
+}
+</style>
+</head> 
+<body>
+  <div class="app">
+    <h1>My Steps</h1>
+    <p class="sub">Քո երազանքներն ու ամենօրյա քայլերը՝ մեկ տեղում</p>
+<div class="row">
+  <input id="dreamInput" placeholder="Գրիր նոր երազանք (օրինակ՝ սովորել իսպաներեն)..." />
+  <button onclick="addDream()">Ավելացնել</button>
+</div>
+
+<div id="dreamsList"></div>
+<script>
+ const STORAGE_KEY="my_steps_dreams_v1";
+ let dreams=JSON.parse(localStorage.getltem(STORAGE_KEY) || "[]);
+if (dreams.length === 0) {
+      dreams = [
+        {
+          id: Date.now(),
+          title: "Իմ առաջին երազանքը",
+          steps: [
+            { text: "Ստեղծել My Steps-ի առաջին էջը", done: true },
+            { text: "Ուղարկել ընկերուհիներին", done: false }
+          ]
+function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dreams));
+    }
+
+    function addDream() {
+      const input = document.getElementById("dreamInput");
+      const title = input.value.trim();
+        
+     
+    if (!title) return;
+      dreams.unshift({ id: Date.now(), title, steps: [] });
+      input.value = "";
+      save();
+      render();
+    }
+
+    function addStep(dreamId) {
+      const text = prompt("Ի՞նչ փոքր քայլ պետք է անես այս երազանքի համար:");
+      if (!text || !text.trim()) return;
+      const dream = dreams.find(d => d.id === dreamId);
+      if (!dream) return;
+      dream.steps.push({ text: text.trim(), done: false });
+      save();
+      render();
+function toggleStep(dreamId, idx) {
+      const dream = dreams.find(d => d.id === dreamId);
+      if (!dream) return;
+      dream.steps[idx].done = !dream.steps[idx].done;
+      save();
+      render();
+    }
+
+    function render() {
+      const box = document.getElementById("dreamsList");
+      box.innerHTML = dreams.map(d => `
+        <div class="dream">
+          <div class="dream-title">${escapeHtml(d.title)}</div>
+          ${d.steps.map((s, i) => `
+            <label class="step">
+              <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleStep(${d.id}, ${i})" />
+              <span class="${s.done ? "done" : ""}">${escapeHtml(s.text)}</span>
+            </label>
+          `).join("")}
+          <button class="small-btn" onclick="addStep(${d.id})">+ Ավելացնել քայլ</button>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    render();
+  </script>
+</body>
+</html>
