@@ -93,7 +93,9 @@ button {
 <div id="dreamsList"></div>
 <script>
  const STORAGE_KEY="my_steps_dreams_v1";
- let dreams=JSON.parse(localStorage.getltem(STORAGE_KEY) || "[]);
+let dreams; try { dreams = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { dreams = []; } 
+
+
 if (dreams.length === 0) {
       dreams = [
         {
