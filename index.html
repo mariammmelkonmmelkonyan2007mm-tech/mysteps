@@ -146,16 +146,12 @@ function toggleStep(dreamId, idx) {
               <span class="${s.done ? "done" : ""}">${escapeHtml(s.text)}</span>
             </label>
           `).join("")}
-          <button> class="small-btn" onclick="addStep(${d.id})">+ Ավելացնել քայլ</button>
+          <buttonclass="small-btn" onclick="addStep(${d.id})"> Ավելացնել քայլ</button>
         </div>
       `).join("");
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+function escapeHtml(str) { return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));    
 
     render();
   </script>
