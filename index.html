@@ -146,7 +146,7 @@ function toggleStep(dreamId, idx) {
               <span class="${s.done ? "done" : ""}">${escapeHtml(s.text)}</span>
             </label>
           `).join("")}
-          <button class="small-btn" onclick="addStep(${d.id})">+ Ավելացնել քայլ</button>
+          <button> class="small-btn" onclick="addStep(${d.id})">+ Ավելացնել քայլ</button>
         </div>
       `).join("");
     }
