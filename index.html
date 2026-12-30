@@ -1,421 +1,205 @@
 <!DOCTYPE html>
 <html lang="hy">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Steps 2027</title>
-  <style>
-    :root {
-      --pink-light: #fff0f6;
-      --pink-soft: #ffdeeb;
-      --pink-mid: #f783ac;
-      --pink-main: #e64980;
-      --pink-dark: #a61e4d;
-      --white: #ffffff;
-      --text: #4a152c;
-      --muted: #9c5270;
-      --shadow: 0 10px 30px rgba(230, 73, 128, 0.15);
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #ffc9de 0%, #ffe8f1 50%, #ffb3d1 100%);
-      color: var(--text);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 600px;
-      background: var(--white);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      border: 2px solid var(--pink-soft);
-      overflow: hidden;
-      min-height: 82vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .header {
-      background: linear-gradient(90deg, var(--pink-main), var(--pink-mid));
-      color: var(--white);
-      padding: 20px;
-      text-align: center;
-    }
-
-    .header h1 {
-      margin: 0;
-      font-size: 24px;
-    }
-
-    .header p {
-      margin: 5px 0 0;
-      font-size: 13px;
-      opacity: 0.95;
-    }
-
-    .nav-bar {
-      display: flex;
-      background: var(--pink-light);
-      border-bottom: 1px solid var(--pink-soft);
-      padding: 8px;
-      gap: 6px;
-    }
-
-    .nav-btn {
-      flex: 1;
-      background: transparent;
-      color: var(--pink-dark);
-      border: none;
-      padding: 10px 5px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      background: var(--pink-main);
-      color: var(--white);
-      box-shadow: 0 4px 12px rgba(230, 73, 128, 0.3);
-    }
-
-    .content {
-      padding: 22px;
-      flex: 1;
-      overflow-y: auto;
-      background: #fff9fb;
-    }
-
-    .auth-box {
-      padding: 40px 25px;
-      text-align: center;
-      margin: auto 0;
-    }
-
-    .auth-box h2 {
-      color: var(--pink-main);
-      margin-bottom: 10px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 13px 16px;
-      margin: 8px 0;
-      border: 1.5px solid var(--pink-soft);
-      border-radius: 15px;
-      font-size: 14px;
-      outline: none;
-      background: var(--white);
-      color: var(--text);
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--pink-main);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      margin-top: 12px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(90deg, var(--pink-main), var(--pink-mid));
-      color: var(--white);
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 6px 15px rgba(230, 73, 128, 0.25);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0;
-      justify-content: center;
-    }
-
-    .chip {
-      background: var(--pink-light);
-      border: 1px solid var(--pink-mid);
-      color: var(--pink-dark);
-      padding: 8px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .cal-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 15px;
-      background: var(--white);
-      padding: 10px 15px;
-      border-radius: 16px;
-      border: 1px solid var(--pink-soft);
-    }
-
-    .cal-controls button {
-      background: var(--pink-light);
-      border: none;
-      color: var(--pink-main);
-      font-weight: bold;
-      padding: 6px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 12px;
-      font-weight: bold;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .days-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-
-    .day-cell {
-      aspect-ratio: 1;
-      background: var(--white);
-      border: 1px solid var(--pink-soft);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .day-cell.empty {
-      background: transparent;
-      border: none;
-      cursor: default;
-    }
-
-    .day-cell.selected {
-      background: var(--pink-main);
-      color: var(--white);
-      font-weight: bold;
-    }
-
-    .day-cell.has-plan::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--pink-mid);
-      border-radius: 50%;
-      position: absolute;
-      bottom: 4px;
-    }
-
-    .day-cell.selected.has-plan::after {
-      background: var(--white);
-    }
-
-    .plan-box {
-      margin-top: 16px;
-      background: var(--white);
-      padding: 15px;
-      border-radius: 18px;
-      border: 1px solid var(--pink-soft);
-    }
-
-    .plan-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--pink-light);
-      padding: 8px 12px;
-      border-radius: 10px;
-      margin-top: 6px;
-      font-size: 13px;
-    }
-
-    .chat-window {
-      display: flex;
-      flex-direction: column;
-      height: 400px;
-      background: var(--white);
-      border-radius: 20px;
-      border: 1px solid var(--pink-soft);
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 12px 16px;
-      background: var(--pink-light);
-      border-bottom: 1px solid var(--pink-soft);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(45deg, var(--pink-main), #ff8787);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-
-    .chat-messages {
-      flex: 1;
-      padding: 15px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .msg {
-      max-width: 75%;
-      padding: 10px 15px;
-      border-radius: 20px;
-      font-size: 14px;
-      line-height: 1.4;
-      word-wrap: break-word;
-    }
-
-    .msg.me {
-      align-self: flex-end;
-      background: linear-gradient(90deg, var(--pink-main), var(--pink-mid));
-      color: var(--white);
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: var(--pink-light);
-      color: var(--text);
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-input-area {
-      display: flex;
-      padding: 10px;
-      border-top: 1px solid var(--pink-soft);
-      gap: 8px;
-      background: var(--white);
-    }
-
-    .chat-input-area input {
-      margin: 0;
-      border-radius: 25px;
-    }
-
-    .send-btn {
-      background: var(--pink-main);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      width: 44px;
-      height: 44px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .step-card {
-      background: var(--white);
-      border: 1px solid var(--pink-soft);
-      border-radius: 18px;
-      padding: 14px;
-      margin-top: 12px;
-      box-shadow: 0 4px 10px rgba(230, 73, 128, 0.06);
-    }
-
-    .step-card img {
-      width: 100%;
-      max-height: 240px;
-      object-fit: cover;
-      border-radius: 12px;
-      margin-top: 10px;
-      border: 1px solid var(--pink-soft);
-    }
-
-    .step-date {
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .file-label {
-      display: inline-block;
-      background: var(--pink-light);
-      color: var(--pink-main);
-      padding: 10px 15px;
-      border-radius: 12px;
-      border: 1px dashed var(--pink-main);
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      width: 100%;
-      text-align: center;
-      margin-top: 6px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Steps 2027</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #ffc9de, #ffe8f1); font-family: Arial, sans-serif; color: #4a152c; display: flex; justify-content: center; align-items: center; padding: 15px; }
+  .box { width: 100%; max-width: 520px; background: #fff; border-radius: 25px; box-shadow: 0 10px 25px rgba(230,73,128,0.2); border: 2px solid #ffdeeb; overflow: hidden; min-height: 80vh; display: flex; flex-direction: column; }
+  .hide { display: none !important; }
+  .top { background: linear-gradient(90deg, #e64980, #f783ac); color: #fff; padding: 18px; text-align: center; }
+  .top h1 { margin: 0; font-size: 22px; }
+  .top p { margin: 5px 0 0; font-size: 13px; }
+  .nav { display: flex; background: #fff0f6; padding: 8px; gap: 5px; border-bottom: 1px solid #ffdeeb; }
+  .nav button { flex: 1; border: none; background: transparent; color: #a61e4d; padding: 10px 4px; border-radius: 12px; font-weight: bold; font-size: 12px; cursor: pointer; }
+  .nav button.active { background: #e64980; color: #fff; }
+  .pad { padding: 20px; flex: 1; background: #fff9fb; overflow-y: auto; }
+  .center { text-align: center; margin: auto 0; padding: 30px 20px; }
+  input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1.5px solid #ffdeeb; border-radius: 14px; font-size: 14px; box-sizing: border-box; outline: none; }
+  input:focus { border-color: #e64980; }
+  .btn { width: 100%; padding: 13px; margin-top: 10px; border: none; border-radius: 14px; background: linear-gradient(90deg, #e64980, #f783ac); color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
+  .chip { background: #fff0f6; border: 1px solid #f783ac; padding: 7px 12px; border-radius: 18px; font-size: 12px; cursor: pointer; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 10px; border-radius: 14px; border: 1px solid #ffdeeb; margin-bottom: 10px; }
+  .cal-head button { background: #fff0f6; border: none; color: #e64980; font-weight: bold; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+  .day { aspect-ratio: 1; background: #fff; border: 1px solid #ffdeeb; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; position: relative; }
+  .day.sel { background: #e64980; color: #fff; font-weight: bold; }
+  .day.dot::after { content: ''; width: 5px; height: 5px; background: #f783ac; border-radius: 50%; position: absolute; bottom: 3px; }
+  .day.sel.dot::after { background: #fff; }
+  .card { background: #fff; border: 1px solid #ffdeeb; border-radius: 16px; padding: 12px; margin-top: 12px; }
+  .item { display: flex; justify-content: space-between; background: #fff0f6; padding: 8px 12px; border-radius: 10px; margin-top: 6px; font-size: 13px; }
+  .chat-box { height: 320px; background: #fff; border: 1px solid #ffdeeb; border-radius: 16px; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 75%; padding: 9px 14px; border-radius: 18px; font-size: 13px; }
+  .me { align-self: flex-end; background: #e64980; color: #fff; }
+  .bot { align-self: flex-start; background: #fff0f6; color: #4a152c; }
+  .post-img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
+</style>
 </head>
 <body>
 
-<div class="container">
-  <!-- 1. ԳՐԱՆՑՄԱՆ ՊԱՏՈՒՀԱՆ -->
-  <div id="screen-register" class="auth-box">
-    <div style="font-size: 42px;">🌸</div>
-    <h2>Բարի գալուստ My Steps</h2>
-    <p style="color: var(--muted); font-size: 14px;">Գրանցվիր՝ քո 2027 թվականի երազանքները պլանավորելու համար</p>
-    <input type="text" id="regName" placeholder="Քո անունը (օրինակ՝ Անի)" />
-    <input type="password" id="regPass" placeholder="Ստեղծիր գաղտնաբառ" />
-    <button type="button" class="btn-primary" onclick="registerUser()">Գրանցվել ✨</button>
+<div class="box">
+  <!-- 1. ԳՐԱՆՑՈՒՄ -->
+  <div id="p1" class="center">
+    <div style="font-size:40px">🌸</div>
+    <h2 style="color:#e64980">My Steps 2027</h2>
+    <p style="font-size:13px; color:#9c5270">Գրանցվիր՝ քո երազանքները պլանավորելու համար</p>
+    <input id="uName" placeholder="Քո անունը...">
+    <input id="uPass" type="password" placeholder="Գաղտնաբառ...">
+    <button class="btn" id="btnReg">Գրանցվել ✨</button>
   </div>
 
-  <!-- 2. 2027 ԵՐԱԶԱՆՔԻ ԸՆՏՐՈՒԹՅԱՆ ՊԱՏՈՒՀԱՆ -->
-  <div id="screen-dream" class="auth-box hidden">
-    <div style="font-size: 42px;">👑</div>
-    <h2>Ողջույն, <span id="welcomeUser"></span>!</h2>
-    <p style="color: var(--muted); font-size: 14px;">Ընտրիր կամ գրիր քո 2027 թվականի գլխավոր երազանքը</p>
-    
+  <!-- 2. ԵՐԱԶԱՆՔԻ ԸՆՏՐՈՒԹՅՈՒՆ -->
+  <div id="p2" class="center hide">
+    <div style="font-size:40px">👑</div>
+    <h2 style="color:#e64980">Ողջույն, <span id="showName"></span>!</h2>
+    <p style="font-size:13px; color:#9c5270">Ընտրիր կամ գրիր քո 2027-ի երազանքը</p>
     <div class="chips">
-      <div class="chip" onclick="selectPreset('Ճանապարհորդել Փարիզ 🗼')">Ճանապարհորդել Փարիզ 🗼</div>
-      <div class="chip" onclick="selectPreset('Սովորել նոր լեզու 📚')">Սովորել նոր լեզու 📚</div>
-      <div class="chip" onclick="selectPreset('Ստեղծել իմ բիզնեսը 💼')">Ստեղծել իմ բիզնեսը 💼</div>
-      <div class="chip" onclick="selectPreset('Առողջ ապրելակերպ 🧘‍♀️')">Առողջ ապրելակերպ 🧘‍♀️</div>
+      <div class="chip" onclick="setD('Ճանապարհորդել Փարիզ 🗼')">Փարիզ 🗼</div>
+      <div class="chip" onclick="setD('Սովորել նոր լեզու 📚')">Նոր լեզու 📚</div>
+      <div class="chip" onclick="setD('Ստեղծել իմ բիզնեսը 💼')">Իմ բիզնեսը 💼</div>
+      <div class="chip" onclick="setD('Առողջ ապրելակերպ 🧘‍♀️')">Առողջ կյանք 🧘‍♀️</div>
+    </div>
+    <input id="uDream" placeholder="Գրիր 2027-ի երազանքդ...">
+    <button class="btn" id="btnDream">Հաստատել երազանքը 💖</button>
+  </div>
+
+  <!-- 3. ՀԻՄՆԱԿԱՆ ԷՋ -->
+  <div id="p3" class="hide" style="display:flex; flex-direction:column; flex:1;">
+    <div class="top">
+      <h1>My Steps 2027 ✨</h1>
+      <p id="topDream"></p>
+    </div>
+    <div class="nav">
+      <button class="active" onclick="openTab('cal', this)">📅 Օրացույց</button>
+      <button onclick="openTab('chat', this)">💬 Չատ</button>
+      <button onclick="openTab('step', this)">📸 Քայլեր և Նկար</button>
     </div>
 
-    <input type="text" id="dream2027Input" placeholder="Գրիր քո 2027-ի երազանքը..." />
-    <button type="button" class="btn-primary" onclick="saveDream2027()">Հաստատել 2027-ի երազանքը 💖</button>
-  </div>
+    <!-- ՕՐԱՑՈՒՅՑ -->
+    <div id="t-cal" class="pad">
+      <div class="cal-head">
+        <button onclick="moveM(-1)">◀</button>
+        <b id="mTitle">Հունվար 2027</b>
+        <button onclick="moveM(1)">▶</button>
+      </div>
+      <div class="grid7" style="font-size:11px; color:#9c5270; margin-bottom:5px; font-weight:bold;">
+        <div>Երկ</div><div>Երք</div><div>Չրք</div><div>Հնգ</div><div>Ուրբ</div><div>Շբթ</div><div>Կիր</div>
+      </div>
+      <div id="daysBox" class="grid7"></div>
+      <div class="card">
+        <b id="selLabel" style="font-size:13px;">1 Հունվարի, 2027</b>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <input id="planIn" placeholder="Ավելացնել օրվա պլան..." style="margin:0;">
+          <button class="btn" style="width:60px; margin:0;" onclick="addPlan()">+</button>
+        </div>
+        <div id="planList"></div>
+      </div>
+    </div>
 
-  <!-- 3. ՀԻՄՆԱԿԱՆ ՀԱՎԵԼՎԱԾ -->
-  <div id="screen-main" class="hidden" style="display:flex; flex-direction:column; flex:1;">
-    <div class="header">
-      <h1>My Steps 2027 ✨</h1>
+    <!-- ՉԱՏ -->
+    <div id="t-chat" class="pad hide">
+      <div style="font-weight:bold; margin-bottom:8px; color:#e64980;">🌸 My Dream Direct</div>
+      <div id="chatBox" class="chat-box"></div>
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <input id="chatIn" placeholder="Գրել հաղորդագրություն..." style="margin:0;">
+        <button class="btn" style="width:70px; margin:0;" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+
+    <!-- ՔԱՅԼԵՐ ԵՎ ՆԿԱՐՆԵՐ -->
+    <div id="t-step" class="pad hide">
+      <div class="card" style="margin-top:0;">
+        <textarea id="stepTxt" rows="2" placeholder="Ի՞նչ քայլ արեցիր այսօր քո երազանքի համար..."></textarea>
+        <input type="file" id="stepImg" accept="image/*" style="border:1px dashed #e64980; background:#fff0f6;">
+        <button class="btn" onclick="addPost()">Տեղադրել քայլը 💖</button>
+      </div>
+      <div id="feed"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
+let db = { user: "", dream: "", plans: {}, msgs: [{s:"bot", t:"Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերը՝ ինչպես Instagram-ում։"}], posts: [] };
+
+try {
+  const s = localStorage.getItem("ms2027");
+  if (s) db = JSON.parse(s);
+} catch(e) {}
+
+function save() {
+  try { localStorage.setItem("ms2027", JSON.stringify(db)); } catch(e) {}
+}
+
+let curM = 0, selD = 1;
+
+function show(id) {
+  document.getElementById("p1").classList.add("hide");
+  document.getElementById("p2").classList.add("hide");
+  document.getElementById("p3").classList.add("hide");
+  document.getElementById(id).classList.remove("hide");
+}
+
+function start() {
+  if (!db.user) { show("p1"); }
+  else if (!db.dream) {
+    document.getElementById("showName").innerText = db.user;
+    show("p2");
+  } else {
+    document.getElementById("topDream").innerText = "Երազանք 2027՝ " + db.dream;
+    show("p3");
+    drawCal(); drawChat(); drawPosts();
+  }
+}
+
+document.getElementById("btnReg").onclick = function() {
+  const n = document.getElementById("uName").value.trim();
+  const p = document.getElementById("uPass").value.trim();
+  if (!n || !p) { alert("Գրիր անունդ և գաղտնաբառը 🌸"); return; }
+  db.user = n;
+  save();
+  start();
+};
+
+function setD(val) { document.getElementById("uDream").value = val; }
+
+document.getElementById("btnDream").onclick = function() {
+  const d = document.getElementById("uDream").value.trim();
+  if (!d) { alert("Ընտրիր կամ գրիր երազանքդ ✨"); return; }
+  db.dream = d;
+  save();
+  start();
+};
+
+function openTab(t, btn) {
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  ["cal","chat","step"].forEach(x => document.getElementById("t-"+x).classList.add("hide"));
+  document.getElementById("t-"+t).classList.remove("hide");
+}
+
+function moveM(dir) {
+  curM = (curM + dir + 12) % 12;
+  selD = 1;
+  drawCal();
+}
+
+function drawCal() {
+  document.getElementById("mTitle").innerText = MONTHS[curM] + " 2027";
+  const box = document.getElementById("daysBox");
+  box.innerHTML = "";
+  const first = new Date(2027, curM, 1).getDay();
+  const off = first === 0 ? 6 : first - 1;
+  const total = new Date(2027, curM + 1, 0).getDate();
+  for (let i = 0; i < off; i++) box.appendChild(document.createElement("div"));
+  for (let d = 1; d <= total; d++) {
+    const el = document.createElement("div");
+    el.className = "day" + (d === selD ? " sel" : "");
+    const k = "2027-" + curM + "-" + d;
+    if (db.plans[k] && db.plans[k].length) el.classList.add("dot");
+    el.innerText = d;
+    el.onclick = () => { selD = d; drawCal(); };
+    box.appendChild(el);
+  }
