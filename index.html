@@ -50,7 +50,6 @@
       display: none !important;
     }
 
-    /* Header & Navigation */
     .header {
       background: linear-gradient(90deg, var(--pink-main), var(--pink-mid));
       color: var(--white);
@@ -61,13 +60,12 @@
     .header h1 {
       margin: 0;
       font-size: 24px;
-      letter-spacing: 0.5px;
     }
 
     .header p {
       margin: 5px 0 0;
       font-size: 13px;
-      opacity: 0.9;
+      opacity: 0.95;
     }
 
     .nav-bar {
@@ -88,7 +86,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
     }
 
     .nav-btn.active {
@@ -104,7 +101,6 @@
       background: #fff9fb;
     }
 
-    /* Forms & Inputs */
     .auth-box {
       padding: 40px 25px;
       text-align: center;
@@ -116,7 +112,7 @@
       margin-bottom: 10px;
     }
 
-    input, textarea, select {
+    input, textarea {
       width: 100%;
       padding: 13px 16px;
       margin: 8px 0;
@@ -144,14 +140,8 @@
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 6px 15px rgba(230, 73, 128, 0.25);
-      transition: transform 0.15s;
     }
 
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    /* Dream Preset Chips */
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -170,11 +160,6 @@
       cursor: pointer;
     }
 
-    .chip:hover {
-      background: var(--pink-soft);
-    }
-
-    /* Calendar 2027 */
     .cal-controls {
       display: flex;
       justify-content: space-between;
@@ -271,7 +256,6 @@
       font-size: 13px;
     }
 
-    /* Instagram-style Chat */
     .chat-window {
       display: flex;
       flex-direction: column;
@@ -361,7 +345,6 @@
       font-weight: bold;
     }
 
-    /* Steps & Photo Gallery */
     .step-card {
       background: var(--white);
       border: 1px solid var(--pink-soft);
@@ -412,7 +395,7 @@
     <p style="color: var(--muted); font-size: 14px;">Գրանցվիր՝ քո 2027 թվականի երազանքները պլանավորելու համար</p>
     <input type="text" id="regName" placeholder="Քո անունը (օրինակ՝ Անի)" />
     <input type="password" id="regPass" placeholder="Ստեղծիր գաղտնաբառ" />
-    <button class="btn-primary" onclick="registerUser()">Գրանցվել ✨</button>
+    <button type="button" class="btn-primary" onclick="registerUser()">Գրանցվել ✨</button>
   </div>
 
   <!-- 2. 2027 ԵՐԱԶԱՆՔԻ ԸՆՏՐՈՒԹՅԱՆ ՊԱՏՈՒՀԱՆ -->
@@ -428,4 +411,11 @@
       <div class="chip" onclick="selectPreset('Առողջ ապրելակերպ 🧘‍♀️')">Առողջ ապրելակերպ 🧘‍♀️</div>
     </div>
 
+    <input type="text" id="dream2027Input" placeholder="Գրիր քո 2027-ի երազանքը..." />
+    <button type="button" class="btn-primary" onclick="saveDream2027()">Հաստատել 2027-ի երազանքը 💖</button>
+  </div>
 
+  <!-- 3. ՀԻՄՆԱԿԱՆ ՀԱՎԵԼՎԱԾ -->
+  <div id="screen-main" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+    <div class="header">
+      <h1>My Steps 2027 ✨</h1>
