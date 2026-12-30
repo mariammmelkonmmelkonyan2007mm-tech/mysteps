@@ -211,3 +211,185 @@ function openTab(t, btn) {
   btn.classList.add("active");
   document.getElementById("t-cal").classList.add("hide");
   document.getElementById("t-chat").classList.add("hide");
+Use code with caution.
+document.getElementById("t-step").classList.add("hide");
+document.getElementById("t-" + t).classList.remove("hide");
+}
+function moveM(dir) {
+curM = (curM + dir + 12) % 12;
+selD = 1;
+drawCal();
+}
+function drawCal() {
+document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
+var box = document.getElementById("daysBox");
+box.innerHTML = "";
+var first = new Date(2027, curM, 1).getDay();
+var off = first === 0 ? 6 : first - 1;
+var total = new Date(2027, curM + 1, 0).getDate();
+for (var i = 0; i < off; i++) {
+box.appendChild(document.createElement("div"));
+}
+for (var d = 1; d <= total; d++) {
+(function(dayNum) {
+var key = dateKey(curM, dayNum);
+var hasPlans = Array.isArray(db.plans[key]) && db.plans[key].length > 0;
+var el = document.createElement("div");
+el.className = "day" + (dayNum === selD ? " sel" : "") + (hasPlans ? " dot" : "");
+el.textContent = dayNum;
+el.onclick = function() {
+selD = dayNum;
+drawCal();
+};
+box.appendChild(el);
+})(d);
+}
+drawPlans();
+}
+function drawPlans() {
+var key = dateKey(curM, selD);
+document.getElementById("selLabel").textContent = selD + " " + MONTHS[curM] + ", 2027";
+var list = document.getElementById("planList");
+list.innerHTML = "";
+var items = db.plans[key] || [];
+for (var i = 0; i < items.length; i++) {
+(function(idx) {
+var row = document.createElement("div");
+row.className = "item";
+var txt = document.createElement("span");
+txt.textContent = items[idx];
+var del = document.createElement("button");
+del.type = "button";
+del.textContent = "✕";
+del.onclick = function() {
+db.plans[key].splice(idx, 1);
+if (!db.plans[key].length) delete db.plans[key];
+save();
+drawCal();
+};
+row.appendChild(txt);
+row.appendChild(del);
+list.appendChild(row);
+})(i);
+}
+}
+function addPlan() {
+var inp = document.getElementById("planIn");
+var val = inp.value.trim();
+if (!val) return;
+var key = dateKey(curM, selD);
+if (!db.plans[key]) db.plans[key] = [];
+db.plans[key].push(val);
+inp.value = "";
+save();
+drawCal();
+}
+function drawChat() {
+var box = document.getElementById("chatBox");
+box.innerHTML = "";
+for (var i = 0; i < db.msgs.length; i++) {
+var m = db.msgs[i];
+var el = document.createElement("div");
+el.className = "msg " + (m.s === "me" ? "me" : "bot");
+el.textContent = m.t;
+box.appendChild(el);
+}
+box.scrollTop = box.scrollHeight;
+}
+function sendMsg() {
+var inp = document.getElementById("chatIn");
+var val = inp.value.trim();
+if (!val) return;
+db.msgs.push({ s: "me", t: val });
+inp.value = "";
+save();
+drawChat();
+setTimeout(function() {
+var replies = [
+"Հիանալի միտք է ✨ Շարունակիր նույն տեմպով։",
+"Փոքր քայլերը 2027-ին մեծ արդյունք են տալիս 💖",
+"Գրանցիր սա նաև օրացույցում, որ չմոռանաս 🌸"
+];
+var reply = replies[db.msgs.length % replies.length];
+db.msgs.push({ s: "bot", t: reply });
+save();
+drawChat();
+}, 450);
+}
+function drawPosts() {
+var feed = document.getElementById("feed");
+feed.innerHTML = "";
+for (var i = 0; i < db.posts.length; i++) {
+(function(idx) {
+var p = db.posts[idx];
+var card = document.createElement("div");
+card.className = "card";
+if (p.text) {
+var t = document.createElement("div");
+t.style.fontSize = "14px";
+t.textContent = p.text;
+card.appendChild(t);
+}
+if (p.img) {
+var img = document.createElement("img");
+img.className = "post-img";
+img.src = p.img;
+card.appendChild(img);
+}
+var meta = document.createElement("div");
+meta.className = "post-meta";
+var dt = document.createElement("span");
+dt.textContent = p.date || "";
+var del = document.createElement("button");
+del.type = "button";
+del.textContent = "Ջնջել";
+del.style.cssText = "border:none;background:none;color:#a61e4d;cursor:pointer;font-size:11px;";
+del.onclick = function() {
+db.posts.splice(idx, 1);
+save();
+drawPosts();
+};
+meta.appendChild(dt);
+meta.appendChild(del);
+card.appendChild(meta);
+feed.appendChild(card);
+})(i);
+}
+}
+function addPost() {
+var txtEl = document.getElementById("stepTxt");
+var fileEl = document.getElementById("stepImg");
+var text = txtEl.value.trim();
+var file = fileEl.files && fileEl.files[0];
+if (!text && !file) {
+alert("Գրիր քայլդ կամ ընտրիր նկար 📸");
+return;
+}
+function finishPost(imgData) {
+db.posts.unshift({
+text: text,
+img: imgData || "",
+date: new Date().toLocaleDateString("hy-AM")
+});
+txtEl.value = "";
+fileEl.value = "";
+save();
+drawPosts();
+}
+if (file) {
+var reader = new FileReader();
+reader.onload = function(e) { finishPost(e.target.result); };
+reader.readAsDataURL(file);
+} else {
+finishPost("");
+}
+}
+document.getElementById("planIn").addEventListener("keydown", function(e) {
+if (e.key === "Enter") addPlan();
+});
+document.getElementById("chatIn").addEventListener("keydown", function(e) {
+if (e.key === "Enter") sendMsg();
+});
+start();
+
+
