@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Steps 2027</title>
-<link rel="icon" href="data:,">
 <style>
   * { box-sizing: border-box; font-family: Arial, sans-serif; }
   body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #ffc9de, #ffe8f1); color: #4a152c; display: flex; justify-content: center; align-items: center; padding: 15px; }
@@ -19,9 +18,7 @@
   .pad { padding: 18px; flex: 1; background: #fff9fb; overflow-y: auto; }
   .center { text-align: center; margin: auto 0; padding: 30px 20px; }
   input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1.5px solid #ffdeeb; border-radius: 14px; font-size: 14px; outline: none; }
-  input:focus, textarea:focus { border-color: #e64980; }
   .btn { width: 100%; padding: 13px; margin-top: 10px; border: none; border-radius: 14px; background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; font-size: 15px; font-weight: bold; cursor: pointer; }
-  .btn:active { opacity: 0.85; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
   .chip { background: #fff0f6; border: 1px solid #f783ac; padding: 6px 11px; border-radius: 18px; font-size: 12px; cursor: pointer; }
   .cal-head { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px; border-radius: 14px; border: 1px solid #ffdeeb; margin-bottom: 10px; }
@@ -125,17 +122,21 @@
 </div>
 
 <script>
-var MONTHS = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
+window.onerror = function(msg, url, line) {
+  alert("Սխալ կոդի մեջ (տող " + line + "): " + msg);
+};
+
+var MONTHS = new Array("Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր");
 var db = {
   user: "",
-  dreams: [],
+  dreams: new Array(),
   plans: {},
-  msgs: [{ s: "bot", t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։" }],
-  posts: []
+  msgs: new Array({ s: "bot", t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։" }),
+  posts: new Array()
 };
 
 try {
-  var saved = localStorage.getItem("ms2027_v4");
+  var saved = localStorage.getItem("ms2027_v5");
   if (saved) {
     var parsed = JSON.parse(saved);
     if (parsed.user) db.user = parsed.user;
@@ -148,7 +149,7 @@ try {
 
 function save() {
   try {
-    localStorage.setItem("ms2027_v4", JSON.stringify(db));
+    localStorage.setItem("ms2027_v5", JSON.stringify(db));
   } catch (e) {}
 }
 
@@ -234,7 +235,7 @@ var key = dateKey(curM, selD);
 document.getElementById("selLabel").textContent = selD + " " + MONTHS[curM] + ", 2027";
 var list = document.getElementById("planList");
 list.innerHTML = "";
-var items = db.plans[key] || [];
+var items = db.plans[key] || new Array();
 for (var i = 0; i < items.length; i++) {
 (function(idx) {
 var row = document.createElement("div");
@@ -261,7 +262,7 @@ var inp = document.getElementById("planIn");
 var val = inp.value.trim();
 if (!val) return;
 var key = dateKey(curM, selD);
-if (!db.plans[key]) db.plans[key] = [];
+if (!db.plans[key]) db.plans[key] = new Array();
 db.plans[key].push(val);
 inp.value = "";
 save();
@@ -325,11 +326,11 @@ inp.value = "";
 save();
 drawChat();
 setTimeout(function() {
-var replies = [
+var replies = new Array(
 "Հիանալի միտք է ✨ Շարունակիր նույն տեմպով։",
 "Փոքր քայլերը 2027-ին մեծ արդյունք են տալիս 💖",
 "Գրանցիր սա նաև օրացույցում, որ չմոռանաս 🌸"
-];
+);
 var reply = replies[db.msgs.length % replies.length];
 db.msgs.push({ s: "bot", t: reply });
 save();
@@ -380,7 +381,7 @@ function addPost() {
 var txtEl = document.getElementById("stepTxt");
 var fileEl = document.getElementById("stepImg");
 var text = txtEl.value.trim();
-var file = fileEl.files && fileEl.files[0];
+var file = fileEl.files && fileEl.files.item(0);
 if (!text && !file) {
 alert("Գրիր քայլդ կամ ընտրիր նկար 📸");
 return;
@@ -407,4 +408,3 @@ finishPost("");
 if (db.user) {
 showMain();
 }
-
