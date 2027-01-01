@@ -45,7 +45,6 @@
 <body>
 
 <div class="box">
-  <!-- Գրանցման էջ -->
   <div id="p1" class="center">
     <div style="font-size:42px">🌸</div>
     <h2 style="color:#e64980">My Steps 2027</h2>
@@ -55,7 +54,6 @@
     <button type="button" class="btn" id="regBtn">Գրանցվել ✨</button>
   </div>
 
-  <!-- Հիմնական էջ՝ բոլոր բաժիններով -->
   <div id="p2" class="hide" style="display:flex; flex-direction:column; flex:1;">
     <div class="top">
       <h1>Ողջույն, <span id="userTitle"></span> ✨</h1>
@@ -69,7 +67,6 @@
       <button type="button" data-tab="step">📸 Քայլեր</button>
     </div>
 
-    <!-- 1. Օրացույց -->
     <div id="t-cal" class="pad">
       <div class="cal-head">
         <button type="button" id="prevM">◀</button>
@@ -90,7 +87,6 @@
       </div>
     </div>
 
-    <!-- 2. Երազանքներ -->
     <div id="t-dream" class="pad hide">
       <div class="card" style="margin-top:0; text-align:center;">
         <b style="color:#e64980; font-size:15px;">Իմ 2027-ի երազանքները 💖</b>
@@ -108,7 +104,6 @@
       <div id="dreamList"></div>
     </div>
 
-    <!-- 3. Չատ -->
     <div id="t-chat" class="pad hide">
       <div style="font-weight:bold; margin-bottom:8px; color:#e64980;">🌸 My Dream Direct</div>
       <div id="chatBox" class="chat-box"></div>
@@ -118,7 +113,6 @@
       </div>
     </div>
 
-    <!-- 4. Քայլեր և Նկար -->
     <div id="t-step" class="pad hide">
       <div class="card" style="margin-top:0;">
         <textarea id="stepTxt" rows="2" placeholder="Ի՞նչ քայլ արեցիր այսօր քո երազանքի համար..."></textarea>
@@ -135,10 +129,10 @@ document.addEventListener("DOMContentLoaded", function() {
   var MONTHS = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
   var db = {
     user: "",
-    dreams: [],
+    dreams: new Array(),
     plans: {},
     msgs: [{ s: "bot", t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։" }],
-    posts: []
+    posts: new Array()
   };
 
   try {
@@ -146,6 +140,10 @@ document.addEventListener("DOMContentLoaded", function() {
     if (saved) {
       var parsed = JSON.parse(saved);
       db = Object.assign(db, parsed);
+      if (!Array.isArray(db.dreams)) db.dreams = new Array();
+      if (!db.plans) db.plans = {};
+      if (!Array.isArray(db.msgs)) db.msgs = new Array();
+      if (!Array.isArray(db.posts)) db.posts = new Array();
     }
   } catch (e) {}
 
@@ -196,14 +194,13 @@ document.addEventListener("DOMContentLoaded", function() {
     if (e.key === "Enter") doReg();
   });
 
-  // Բաժինների փոփոխություն
   var navBtns = document.querySelectorAll(".nav button");
   for (var i = 0; i < navBtns.length; i++) {
     navBtns[i].addEventListener("click", function() {
       for (var j = 0; j < navBtns.length; j++) {
-        navBtns[j].classList.remove("active");
-      }
 Use code with caution.
+navBtns[j].classList.remove("active");
+}
 this.classList.add("active");
 var tab = this.getAttribute("data-tab");
 document.getElementById("t-cal").classList.add("hide");
@@ -213,7 +210,6 @@ document.getElementById("t-step").classList.add("hide");
 document.getElementById("t-" + tab).classList.remove("hide");
 });
 }
-// Օրացույց
 document.getElementById("prevM").addEventListener("click", function() {
 curM = (curM + 11) % 12;
 selD = 1;
@@ -255,7 +251,7 @@ var key = dateKey(curM, selD);
 document.getElementById("selLabel").textContent = selD + " " + MONTHS[curM] + ", 2027";
 var list = document.getElementById("planList");
 list.innerHTML = "";
-var items = db.plans[key] || [];
+var items = db.plans[key] || new Array();
 for (var i = 0; i < items.length; i++) {
 (function(idx) {
 var row = document.createElement("div");
@@ -282,7 +278,7 @@ var inp = document.getElementById("planIn");
 var val = inp.value.trim();
 if (!val) return;
 var key = dateKey(curM, selD);
-if (!db.plans[key]) db.plans[key] = [];
+if (!db.plans[key]) db.plans[key] = new Array();
 db.plans[key].push(val);
 inp.value = "";
 save();
@@ -292,7 +288,6 @@ document.getElementById("addPlanBtn").addEventListener("click", addPlan);
 document.getElementById("planIn").addEventListener("keydown", function(e) {
 if (e.key === "Enter") addPlan();
 });
-// Երազանքներ
 var chips = document.querySelectorAll(".chip");
 for (var c = 0; c < chips.length; c++) {
 chips[c].addEventListener("click", function() {
@@ -337,7 +332,6 @@ document.getElementById("addDreamBtn").addEventListener("click", addDream);
 document.getElementById("dreamIn").addEventListener("keydown", function(e) {
 if (e.key === "Enter") addDream();
 });
-// Չատ
 function drawChat() {
 var box = document.getElementById("chatBox");
 box.innerHTML = "";
@@ -359,12 +353,12 @@ inp.value = "";
 save();
 drawChat();
 setTimeout(function() {
-var replies = [
+var replies = new Array(
 "Հիանալի միտք է ✨ Շարունակիր նույն տեմպով։",
 "Փոքր քայլերը 2027-ին մեծ արդյունք են տալիս 💖",
 "Գրանցիր սա նաև օրացույցում, որ չմոռանաս 🌸"
-];
-var reply = replies[db.msgs.length % replies.length];
+);
+var reply = replies.at(db.msgs.length % replies.length);
 db.msgs.push({ s: "bot", t: reply });
 save();
 drawChat();
@@ -374,7 +368,6 @@ document.getElementById("sendBtn").addEventListener("click", sendMsg);
 document.getElementById("chatIn").addEventListener("keydown", function(e) {
 if (e.key === "Enter") sendMsg();
 });
-// Քայլեր և Նկար
 function drawPosts() {
 var feed = document.getElementById("feed");
 feed.innerHTML = "";
@@ -437,7 +430,7 @@ document.getElementById("postBtn").addEventListener("click", function() {
 var txtEl = document.getElementById("stepTxt");
 var fileEl = document.getElementById("stepImg");
 var text = txtEl.value.trim();
-var file = fileEl.files && fileEl.files[0];
+var file = fileEl.files && fileEl.files.item(0);
 if (!text && !file) {
 alert("Գրիր քայլդ կամ ընտրիր նկար 📸");
 return;
@@ -461,3 +454,4 @@ finishPost("");
 });
 start();
 });
+
