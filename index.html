@@ -1,457 +1,417 @@
-<!DOCTYPE html>
-<html lang="hy">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Steps 2027</title>
-<link rel="icon" href="data:,">
-<style>
-  * { box-sizing: border-box; font-family: Arial, sans-serif; }
-  body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #ffc9de, #ffe8f1); color: #4a152c; display: flex; justify-content: center; align-items: center; padding: 15px; }
-  .box { width: 100%; max-width: 520px; background: #ffffff; border-radius: 25px; box-shadow: 0 10px 25px rgba(230,73,128,0.2); border: 2px solid #ffdeeb; overflow: hidden; min-height: 82vh; display: flex; flex-direction: column; }
-  .hide { display: none !important; }
-  .top { background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; padding: 18px; text-align: center; }
-  .top h1 { margin: 0; font-size: 21px; }
-  .top p { margin: 5px 0 0; font-size: 13px; }
-  .nav { display: flex; background: #fff0f6; padding: 8px; gap: 4px; border-bottom: 1px solid #ffdeeb; }
-  .nav button { flex: 1; border: none; background: transparent; color: #a61e4d; padding: 10px 4px; border-radius: 12px; font-weight: bold; font-size: 11.5px; cursor: pointer; }
-  .nav button.active { background: #e64980; color: #ffffff; }
-  .pad { padding: 18px; flex: 1; background: #fff9fb; overflow-y: auto; }
-  .center { text-align: center; margin: auto 0; padding: 30px 20px; }
-  input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1.5px solid #ffdeeb; border-radius: 14px; font-size: 14px; outline: none; }
-  input:focus, textarea:focus { border-color: #e64980; }
-  .btn { width: 100%; padding: 13px; margin-top: 10px; border: none; border-radius: 14px; background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; font-size: 15px; font-weight: bold; cursor: pointer; }
-  .btn:active { opacity: 0.85; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
-  .chip { background: #fff0f6; border: 1px solid #f783ac; padding: 6px 11px; border-radius: 18px; font-size: 12px; cursor: pointer; }
-  .cal-head { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px; border-radius: 14px; border: 1px solid #ffdeeb; margin-bottom: 10px; }
-  .cal-head button { background: #fff0f6; border: none; color: #e64980; font-weight: bold; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
-  .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
-  .day { aspect-ratio: 1; background: #ffffff; border: 1px solid #ffdeeb; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; position: relative; }
-  .day.sel { background: #e64980; color: #ffffff; font-weight: bold; }
-  .day.dot::after { content: ''; width: 5px; height: 5px; background: #f783ac; border-radius: 50%; position: absolute; bottom: 3px; }
-  .day.sel.dot::after { background: #ffffff; }
-  .card { background: #ffffff; border: 1px solid #ffdeeb; border-radius: 16px; padding: 12px; margin-top: 12px; }
-  .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff0f6; padding: 9px 12px; border-radius: 10px; margin-top: 6px; font-size: 13px; }
-  .item button { border: none; background: transparent; color: #a61e4d; font-weight: bold; cursor: pointer; }
-  .chat-box { height: 310px; background: #ffffff; border: 1px solid #ffdeeb; border-radius: 16px; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-  .msg { max-width: 75%; padding: 9px 14px; border-radius: 18px; font-size: 13px; word-break: break-word; }
-  .me { align-self: flex-end; background: #e64980; color: #ffffff; }
-  .bot { align-self: flex-start; background: #fff0f6; color: #4a152c; }
-  .post-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-top: 8px; }
-  .post-meta { font-size: 11px; color: #9c5270; margin-top: 6px; display: flex; justify-content: space-between; }
-</style>
-</head>
-<body>
 
-<div class="box">
-  <div id="p1" class="center">
-    <div style="font-size:42px">🌸</div>
-    <h2 style="color:#e64980">My Steps 2027</h2>
-    <p style="font-size:13px; color:#9c5270">Գրանցվիր և անմիջապես անցիր քո 2027-ի պլաններին</p>
-    <input id="uName" placeholder="Քո անունը...">
-    <input id="uPass" type="password" placeholder="Գաղտնաբառ...">
-    <button type="button" class="btn" id="regBtn">Գրանցվել ✨</button>
-  </div>
+document.addEventListener("DOMContentLoaded", function () {
 
-  <div id="p2" class="hide" style="display:flex; flex-direction:column; flex:1;">
-    <div class="top">
-      <h1>Ողջույն, <span id="userTitle"></span> ✨</h1>
-      <p>Քո 2027-ի երազանքների և քայլերի օրագիրը</p>
-    </div>
+  const MONTHS = [
+    "Հունվար", "Փետրվար", "Մարտ", "Ապրիլ",
+    "Մայիս", "Հունիս", "Հուլիս", "Օգոստոս",
+    "Սեպտեմբեր", "Հոկտեմբեր", "Նոյեմբեր", "Դեկտեմբեր"
+  ];
 
-    <div class="nav">
-      <button type="button" class="active" data-tab="cal">📅 Օրացույց</button>
-      <button type="button" data-tab="dream">👑 Երազանքներ</button>
-      <button type="button" data-tab="chat">💬 Չատ</button>
-      <button type="button" data-tab="step">📸 Քայլեր</button>
-    </div>
-
-    <div id="t-cal" class="pad">
-      <div class="cal-head">
-        <button type="button" id="prevM">◀</button>
-        <b id="mTitle">Հունվար 2027</b>
-        <button type="button" id="nextM">▶</button>
-      </div>
-      <div class="grid7" style="font-size:11px; color:#9c5270; margin-bottom:5px; font-weight:bold;">
-        <div>Երկ</div><div>Երք</div><div>Չրք</div><div>Հնգ</div><div>Ուրբ</div><div>Շբթ</div><div>Կիր</div>
-      </div>
-      <div id="daysBox" class="grid7"></div>
-      <div class="card">
-        <b id="selLabel" style="font-size:13px;">1 Հունվար, 2027</b>
-        <div style="display:flex; gap:6px; margin-top:6px;">
-          <input id="planIn" placeholder="Ավելացնել օրվա պլան..." style="margin:0;">
-          <button type="button" class="btn" style="width:60px; margin:0;" id="addPlanBtn">+</button>
-        </div>
-        <div id="planList"></div>
-      </div>
-    </div>
-
-    <div id="t-dream" class="pad hide">
-      <div class="card" style="margin-top:0; text-align:center;">
-        <b style="color:#e64980; font-size:15px;">Իմ 2027-ի երազանքները 💖</b>
-        <div class="chips">
-          <div class="chip" data-d="Ճանապարհորդել Փարիզ 🗼">Փարիզ 🗼</div>
-          <div class="chip" data-d="Սովորել նոր լեզու 📚">Նոր լեզու 📚</div>
-          <div class="chip" data-d="Ստեղծել իմ բիզնեսը 💼">Իմ բիզնեսը 💼</div>
-          <div class="chip" data-d="Առողջ ապրելակերպ 🧘‍♀️">Առողջ կյանք 🧘‍♀️</div>
-        </div>
-        <div style="display:flex; gap:6px; margin-top:6px;">
-          <input id="dreamIn" placeholder="Գրիր նոր երազանք..." style="margin:0;">
-          <button type="button" class="btn" style="width:70px; margin:0;" id="addDreamBtn">+</button>
-        </div>
-      </div>
-      <div id="dreamList"></div>
-    </div>
-
-    <div id="t-chat" class="pad hide">
-      <div style="font-weight:bold; margin-bottom:8px; color:#e64980;">🌸 My Dream Direct</div>
-      <div id="chatBox" class="chat-box"></div>
-      <div style="display:flex; gap:6px; margin-top:8px;">
-        <input id="chatIn" placeholder="Գրել հաղորդագրություն..." style="margin:0;">
-        <button type="button" class="btn" style="width:70px; margin:0;" id="sendBtn">➤</button>
-      </div>
-    </div>
-
-    <div id="t-step" class="pad hide">
-      <div class="card" style="margin-top:0;">
-        <textarea id="stepTxt" rows="2" placeholder="Ի՞նչ քայլ արեցիր այսօր քո երազանքի համար..."></textarea>
-        <input type="file" id="stepImg" accept="image/*" style="border:1px dashed #e64980; background:#fff0f6;">
-        <button type="button" class="btn" id="postBtn">Տեղադրել քայլը 💖</button>
-      </div>
-      <div id="feed"></div>
-    </div>
-  </div>
-</div>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  var MONTHS = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
-  var db = {
+  let db = {
     user: "",
-    dreams: new Array(),
+    dreams: [],
     plans: {},
-    msgs: [{ s: "bot", t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։" }],
-    posts: new Array()
+    msgs: [
+      {
+        s: "bot",
+        t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։"
+      }
+    ],
+    posts: []
   };
 
+  // Պահպանված տվյալների բեռնում
   try {
-    var saved = localStorage.getItem("ms2027_v3");
+    const saved = localStorage.getItem("ms2027_v3");
     if (saved) {
-      var parsed = JSON.parse(saved);
-      db = Object.assign(db, parsed);
-      if (!Array.isArray(db.dreams)) db.dreams = new Array();
-      if (!db.plans) db.plans = {};
-      if (!Array.isArray(db.msgs)) db.msgs = new Array();
-      if (!Array.isArray(db.posts)) db.posts = new Array();
+      db = { ...db, ...JSON.parse(saved) };
     }
-  } catch (e) {}
+  } catch (e) {
+    console.log("Տվյալների բեռնման սխալ", e);
+  }
 
   function save() {
     try {
       localStorage.setItem("ms2027_v3", JSON.stringify(db));
     } catch (e) {
-      alert("Հիշողությունը լցվել է։ Փորձիր ջնջել հին նկարներից մի քանիսը։");
+      alert("Հիշողությունը լցվել է։");
     }
   }
 
-  var curM = 0;
-  var selD = 1;
+  let curM = 0;
+  let selD = 1;
 
-  function dateKey(m, d) {
-    return "2027-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
-  }
+  const $ = id => document.getElementById(id);
 
+  // Գլխավոր էջի բացում
   function start() {
-    if (!db.user) {
-      document.getElementById("p1").classList.remove("hide");
-      document.getElementById("p2").classList.add("hide");
-    } else {
-      document.getElementById("p1").classList.add("hide");
-      document.getElementById("p2").classList.remove("hide");
-      document.getElementById("userTitle").textContent = db.user;
-      drawCal();
-      drawDreams();
-      drawChat();
-      drawPosts();
-    }
+    $("p1").classList.add("hide");
+    $("p2").classList.remove("hide");
+
+    $("userTitle").textContent = db.user;
+
+    drawCal();
+    drawDreams();
+    drawChat();
+    drawPosts();
   }
 
+  // Գրանցում
   function doReg() {
-    var n = document.getElementById("uName").value.trim();
-    var p = document.getElementById("uPass").value.trim();
-    if (!n || !p) {
-      alert("Խնդրում եմ գրիր անունդ և գաղտնաբառը 🌸");
+    const name = $("uName").value.trim();
+    const pass = $("uPass").value.trim();
+
+    if (!name || !pass) {
+      alert("Խնդրում եմ լրացրու անունն ու գաղտնաբառը 🌸");
       return;
     }
-    db.user = n;
+
+    db.user = name;
     save();
+
     start();
   }
 
-  document.getElementById("regBtn").addEventListener("click", doReg);
-  document.getElementById("uPass").addEventListener("keydown", function(e) {
+  $("regBtn").addEventListener("click", doReg);
+
+  $("uPass").addEventListener("keydown", e => {
     if (e.key === "Enter") doReg();
   });
 
-  var navBtns = document.querySelectorAll(".nav button");
-  for (var i = 0; i < navBtns.length; i++) {
-    navBtns[i].addEventListener("click", function() {
-      for (var j = 0; j < navBtns.length; j++) {
-Use code with caution.
-navBtns[j].classList.remove("active");
-}
-this.classList.add("active");
-var tab = this.getAttribute("data-tab");
-document.getElementById("t-cal").classList.add("hide");
-document.getElementById("t-dream").classList.add("hide");
-document.getElementById("t-chat").classList.add("hide");
-document.getElementById("t-step").classList.add("hide");
-document.getElementById("t-" + tab).classList.remove("hide");
-});
-}
-document.getElementById("prevM").addEventListener("click", function() {
-curM = (curM + 11) % 12;
-selD = 1;
-drawCal();
-});
-document.getElementById("nextM").addEventListener("click", function() {
-curM = (curM + 1) % 12;
-selD = 1;
-drawCal();
-});
-function drawCal() {
-document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
-var box = document.getElementById("daysBox");
-box.innerHTML = "";
-var first = new Date(2027, curM, 1).getDay();
-var off = first === 0 ? 6 : first - 1;
-var total = new Date(2027, curM + 1, 0).getDate();
-for (var i = 0; i < off; i++) {
-box.appendChild(document.createElement("div"));
-}
-for (var d = 1; d <= total; d++) {
-(function(dayNum) {
-var key = dateKey(curM, dayNum);
-var hasPlans = Array.isArray(db.plans[key]) && db.plans[key].length > 0;
-var el = document.createElement("div");
-el.className = "day" + (dayNum === selD ? " sel" : "") + (hasPlans ? " dot" : "");
-el.textContent = dayNum;
-el.addEventListener("click", function() {
-selD = dayNum;
-drawCal();
-});
-box.appendChild(el);
-})(d);
-}
-drawPlans();
-}
-function drawPlans() {
-var key = dateKey(curM, selD);
-document.getElementById("selLabel").textContent = selD + " " + MONTHS[curM] + ", 2027";
-var list = document.getElementById("planList");
-list.innerHTML = "";
-var items = db.plans[key] || new Array();
-for (var i = 0; i < items.length; i++) {
-(function(idx) {
-var row = document.createElement("div");
-row.className = "item";
-var txt = document.createElement("span");
-txt.textContent = items[idx];
-var del = document.createElement("button");
-del.type = "button";
-del.textContent = "✕";
-del.addEventListener("click", function() {
-db.plans[key].splice(idx, 1);
-if (!db.plans[key].length) delete db.plans[key];
-save();
-drawCal();
-});
-row.appendChild(txt);
-row.appendChild(del);
-list.appendChild(row);
-})(i);
-}
-}
-function addPlan() {
-var inp = document.getElementById("planIn");
-var val = inp.value.trim();
-if (!val) return;
-var key = dateKey(curM, selD);
-if (!db.plans[key]) db.plans[key] = new Array();
-db.plans[key].push(val);
-inp.value = "";
-save();
-drawCal();
-}
-document.getElementById("addPlanBtn").addEventListener("click", addPlan);
-document.getElementById("planIn").addEventListener("keydown", function(e) {
-if (e.key === "Enter") addPlan();
-});
-var chips = document.querySelectorAll(".chip");
-for (var c = 0; c < chips.length; c++) {
-chips[c].addEventListener("click", function() {
-document.getElementById("dreamIn").value = this.getAttribute("data-d");
-});
-}
-function drawDreams() {
-var list = document.getElementById("dreamList");
-list.innerHTML = "";
-for (var i = 0; i < db.dreams.length; i++) {
-(function(idx) {
-var card = document.createElement("div");
-card.className = "item";
-card.style.background = "#ffffff";
-card.style.border = "1px solid #ffdeeb";
-var txt = document.createElement("span");
-txt.textContent = "✨ " + db.dreams[idx];
-var del = document.createElement("button");
-del.type = "button";
-del.textContent = "✕";
-del.addEventListener("click", function() {
-db.dreams.splice(idx, 1);
-save();
-drawDreams();
-});
-card.appendChild(txt);
-card.appendChild(del);
-list.appendChild(card);
-})(i);
-}
-}
-function addDream() {
-var inp = document.getElementById("dreamIn");
-var val = inp.value.trim();
-if (!val) return;
-db.dreams.unshift(val);
-inp.value = "";
-save();
-drawDreams();
-}
-document.getElementById("addDreamBtn").addEventListener("click", addDream);
-document.getElementById("dreamIn").addEventListener("keydown", function(e) {
-if (e.key === "Enter") addDream();
-});
-function drawChat() {
-var box = document.getElementById("chatBox");
-box.innerHTML = "";
-for (var i = 0; i < db.msgs.length; i++) {
-var m = db.msgs[i];
-var el = document.createElement("div");
-el.className = "msg " + (m.s === "me" ? "me" : "bot");
-el.textContent = m.t;
-box.appendChild(el);
-}
-box.scrollTop = box.scrollHeight;
-}
-function sendMsg() {
-var inp = document.getElementById("chatIn");
-var val = inp.value.trim();
-if (!val) return;
-db.msgs.push({ s: "me", t: val });
-inp.value = "";
-save();
-drawChat();
-setTimeout(function() {
-var replies = new Array(
-"Հիանալի միտք է ✨ Շարունակիր նույն տեմպով։",
-"Փոքր քայլերը 2027-ին մեծ արդյունք են տալիս 💖",
-"Գրանցիր սա նաև օրացույցում, որ չմոռանաս 🌸"
-);
-var reply = replies.at(db.msgs.length % replies.length);
-db.msgs.push({ s: "bot", t: reply });
-save();
-drawChat();
-}, 450);
-}
-document.getElementById("sendBtn").addEventListener("click", sendMsg);
-document.getElementById("chatIn").addEventListener("keydown", function(e) {
-if (e.key === "Enter") sendMsg();
-});
-function drawPosts() {
-var feed = document.getElementById("feed");
-feed.innerHTML = "";
-for (var i = 0; i < db.posts.length; i++) {
-(function(idx) {
-var p = db.posts[idx];
-var card = document.createElement("div");
-card.className = "card";
-if (p.text) {
-var t = document.createElement("div");
-t.style.fontSize = "14px";
-t.textContent = p.text;
-card.appendChild(t);
-}
-if (p.img) {
-var img = document.createElement("img");
-img.className = "post-img";
-img.src = p.img;
-card.appendChild(img);
-}
-var meta = document.createElement("div");
-meta.className = "post-meta";
-var dt = document.createElement("span");
-dt.textContent = p.date || "";
-var del = document.createElement("button");
-del.type = "button";
-del.textContent = "Ջնջել";
-del.style.cssText = "border:none;background:none;color:#a61e4d;cursor:pointer;font-size:11px;";
-del.addEventListener("click", function() {
-db.posts.splice(idx, 1);
-save();
-drawPosts();
-});
-meta.appendChild(dt);
-meta.appendChild(del);
-card.appendChild(meta);
-feed.appendChild(card);
-})(i);
-}
-}
-function compressImage(file, callback) {
-var reader = new FileReader();
-reader.onload = function(e) {
-var img = new Image();
-img.onload = function() {
-var canvas = document.createElement("canvas");
-var maxW = 600;
-var scale = img.width > maxW ? maxW / img.width : 1;
-canvas.width = img.width * scale;
-canvas.height = img.height * scale;
-var ctx = canvas.getContext("2d");
-ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-callback(canvas.toDataURL("image/jpeg", 0.7));
-};
-img.src = e.target.result;
-};
-reader.readAsDataURL(file);
-}
-document.getElementById("postBtn").addEventListener("click", function() {
-var txtEl = document.getElementById("stepTxt");
-var fileEl = document.getElementById("stepImg");
-var text = txtEl.value.trim();
-var file = fileEl.files && fileEl.files.item(0);
-if (!text && !file) {
-alert("Գրիր քայլդ կամ ընտրիր նկար 📸");
-return;
-}
-function finishPost(imgData) {
-db.posts.unshift({
-text: text,
-img: imgData || "",
-date: new Date().toLocaleDateString("hy-AM")
-});
-txtEl.value = "";
-fileEl.value = "";
-save();
-drawPosts();
-}
-if (file) {
-compressImage(file, finishPost);
-} else {
-finishPost("");
-}
-});
-start();
-});
+  // Նավիգացիա
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.addEventListener("click", function () {
 
+      document.querySelectorAll(".nav button").forEach(b => {
+        b.classList.remove("active");
+      });
+
+      this.classList.add("active");
+
+      document.querySelectorAll("#p2 .pad").forEach(page => {
+        page.classList.add("hide");
+      });
+
+      $("t-" + this.dataset.tab).classList.remove("hide");
+    });
+  });
+
+  // Օրացույց
+  function dateKey(m, d) {
+    return "2027-" +
+      String(m + 1).padStart(2, "0") + "-" +
+      String(d).padStart(2, "0");
+  }
+
+  $("prevM").addEventListener("click", () => {
+    curM = (curM + 11) % 12;
+    selD = 1;
+    drawCal();
+  });
+
+  $("nextM").addEventListener("click", () => {
+    curM = (curM + 1) % 12;
+    selD = 1;
+    drawCal();
+  });
+
+  function drawCal() {
+    $("mTitle").textContent = MONTHS[curM] + " 2027";
+
+    const box = $("daysBox");
+    box.innerHTML = "";
+
+    const first = new Date(2027, curM, 1).getDay();
+    const offset = first === 0 ? 6 : first - 1;
+    const total = new Date(2027, curM + 1, 0).getDate();
+
+    for (let i = 0; i < offset; i++) {
+      box.appendChild(document.createElement("div"));
+    }
+
+    for (let d = 1; d <= total; d++) {
+      const key = dateKey(curM, d);
+      const hasPlans = (db.plans[key] || []).length > 0;
+
+      const el = document.createElement("div");
+      el.className =
+        "day" +
+        (d === selD ? " sel" : "") +
+        (hasPlans ? " dot" : "");
+
+      el.textContent = d;
+
+      el.addEventListener("click", () => {
+        selD = d;
+        drawCal();
+      });
+
+      box.appendChild(el);
+    }
+
+    drawPlans();
+  }
+
+  function drawPlans() {
+    const key = dateKey(curM, selD);
+
+    $("selLabel").textContent =
+      selD + " " + MONTHS[curM] + ", 2027";
+
+    const list = $("planList");
+    list.innerHTML = "";
+
+    (db.plans[key] || []).forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "item";
+
+      const txt = document.createElement("span");
+      txt.textContent = item;
+
+      const del = document.createElement("button");
+      del.textContent = "✕";
+
+      del.addEventListener("click", () => {
+        db.plans[key].splice(index, 1);
+        if (!db.plans[key].length) delete db.plans[key];
+        save();
+        drawCal();
+      });
+
+      row.append(txt, del);
+      list.appendChild(row);
+    });
+  }
+
+  function addPlan() {
+    const inp = $("planIn");
+    const val = inp.value.trim();
+
+    if (!val) return;
+
+    const key = dateKey(curM, selD);
+
+    if (!db.plans[key]) db.plans[key] = [];
+
+    db.plans[key].push(val);
+    inp.value = "";
+
+    save();
+    drawCal();
+  }
+
+  $("addPlanBtn").addEventListener("click", addPlan);
+
+  $("planIn").addEventListener("keydown", e => {
+    if (e.key === "Enter") addPlan();
+  });
+
+  // Երազանքներ
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      $("dreamIn").value = chip.dataset.d;
+    });
+  });
+
+  function drawDreams() {
+    const list = $("dreamList");
+    list.innerHTML = "";
+
+    db.dreams.forEach((dream, index) => {
+      const card = document.createElement("div");
+      card.className = "item";
+      card.style.background = "#ffffff";
+
+      const txt = document.createElement("span");
+      txt.textContent = "✨ " + dream;
+
+      const del = document.createElement("button");
+      del.textContent = "✕";
+
+      del.addEventListener("click", () => {
+        db.dreams.splice(index, 1);
+        save();
+        drawDreams();
+      });
+
+      card.append(txt, del);
+      list.appendChild(card);
+    });
+  }
+
+  function addDream() {
+    const inp = $("dreamIn");
+    const val = inp.value.trim();
+
+    if (!val) return;
+
+    db.dreams.unshift(val);
+    inp.value = "";
+
+    save();
+    drawDreams();
+  }
+
+  $("addDreamBtn").addEventListener("click", addDream);
+
+  $("dreamIn").addEventListener("keydown", e => {
+    if (e.key === "Enter") addDream();
+  });
+
+  // Չատ
+  function drawChat() {
+    const box = $("chatBox");
+    box.innerHTML = "";
+
+    db.msgs.forEach(msg => {
+      const el = document.createElement("div");
+      el.className = "msg " + (msg.s === "me" ? "me" : "bot");
+      el.textContent = msg.t;
+      box.appendChild(el);
+    });
+
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendMsg() {
+    const inp = $("chatIn");
+    const val = inp.value.trim();
+
+    if (!val) return;
+
+    db.msgs.push({ s: "me", t: val });
+    inp.value = "";
+
+    save();
+    drawChat();
+
+    setTimeout(() => {
+      const replies = [
+        "Հիանալի միտք է ✨ Շարունակիր նույն տեմպով։",
+        "Փոքր քայլերը մեծ արդյունքներ են տալիս 💖",
+        "Գրանցիր սա նաև օրացույցում, որ չմոռանաս 🌸"
+      ];
+
+      db.msgs.push({
+        s: "bot",
+        t: replies[db.msgs.length % replies.length]
+      });
+
+      save();
+      drawChat();
+    }, 450);
+  }
+
+  $("sendBtn").addEventListener("click", sendMsg);
+
+  $("chatIn").addEventListener("keydown", e => {
+    if (e.key === "Enter") sendMsg();
+  });
+
+  // Քայլերի բաժին
+  function drawPosts() {
+    const feed = $("feed");
+    feed.innerHTML = "";
+
+    db.posts.forEach((post, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      if (post.text) {
+        const txt = document.createElement("div");
+        txt.textContent = post.text;
+        card.appendChild(txt);
+      }
+
+      if (post.img) {
+        const img = document.createElement("img");
+        img.className = "post-img";
+        img.src = post.img;
+        card.appendChild(img);
+      }
+
+      const meta = document.createElement("div");
+      meta.className = "post-meta";
+
+      const date = document.createElement("span");
+      date.textContent = post.date || "";
+
+      const del = document.createElement("button");
+      del.textContent = "Ջնջել";
+
+      del.addEventListener("click", () => {
+        db.posts.splice(index, 1);
+        save();
+        drawPosts();
+      });
+
+      meta.append(date, del);
+      card.appendChild(meta);
+      feed.appendChild(card);
+    });
+  }
+
+  function compressImage(file, callback) {
+    const reader = new FileReader();
+
+    reader.onload = e => {
+      const img = new Image();
+
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 600 / img.width);
+
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        callback(canvas.toDataURL("image/jpeg", 0.7));
+      };
+
+      img.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+
+  $("postBtn").addEventListener("click", () => {
+    const txt = $("stepTxt");
+    const fileInput = $("stepImg");
+
+    const text = txt.value.trim();
+    const file = fileInput.files[0];
+
+    if (!text && !file) {
+      alert("Գրիր քայլդ կամ ընտրիր նկար 📸");
+      return;
+    }
+
+    function finishPost(imgData) {
+      db.posts.unshift({
+        text: text,
+        img: imgData || "",
+        date: new Date().toLocaleDateString("hy-AM")
+      });
+
+      txt.value = "";
+      fileInput.value = "";
+
+      save();
+      drawPosts();
+    }
+
+    if (file) {
+      compressImage(file, finishPost);
+    } else {
+      finishPost("");
+    }
+  });
+
+  // Էջի սկզբնական վիճակ
+  if (db.user) {
+    start();
+  }
+
+});
