@@ -203,7 +203,7 @@ function drawCal() {
   document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
   var box = document.getElementById("daysBox");
   box.innerHTML = "";
-Use code with caution.
+
 var first = new Date(2027, curM, 1).getDay();
 var off = first === 0 ? 6 : first - 1;
 var total = new Date(2027, curM + 1, 0).getDate();
@@ -404,4 +404,8 @@ finishPost("");
 if (db.user) {
 showMain();
 }
+ </script>
+</body>
+</html>
+
 
