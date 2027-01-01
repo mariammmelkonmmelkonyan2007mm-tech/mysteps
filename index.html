@@ -7,13 +7,18 @@
 <style>
   * { box-sizing: border-box; font-family: Arial, sans-serif; }
   body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #ffc9de, #ffe8f1); color: #4a152c; display: flex; justify-content: center; align-items: center; padding: 15px; }
-  .box { width: 100%; max-width: 520px; background: #ffffff; border-radius: 25px; box-shadow: 0 10px 25px rgba(230,73,128,0.2); border: 2px solid #ffdeeb; overflow: hidden; min-height: 82vh; display: flex; flex-direction: column; }
+  .box { width: 100%; max-width: 520px; background: #ffffff; border-radius: 25px; box-shadow: 0 10px 25px rgba(230,73,128,0.2); border: 2px solid #ffdeeb; overflow: hidden; min-height: 82vh; display: flex; flex-direction: column; position: relative; }
   .hide { display: none !important; }
-  .top { background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; padding: 18px; text-align: center; }
-  .top h1 { margin: 0; font-size: 21px; }
+  
+  /* Վերևի հատվածը + Օրացույցի կոճակը */
+  .top { background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; padding: 18px; text-align: center; position: relative; }
+  .top h1 { margin: 0; font-size: 21px; padding-right: 42px; padding-left: 42px; }
   .top p { margin: 5px 0 0; font-size: 13px; }
-  .nav { display: flex; background: #fff0f6; padding: 8px; gap: 4px; border-bottom: 1px solid #ffdeeb; }
-  .nav button { flex: 1; border: none; background: transparent; color: #a61e4d; padding: 10px 4px; border-radius: 12px; font-weight: bold; font-size: 11.5px; cursor: pointer; }
+  .cal-trigger { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.25); border: 1.5px solid #ffffff; color: #ffffff; width: 42px; height: 42px; border-radius: 14px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+  .cal-trigger:hover { background: #ffffff; color: #e64980; }
+
+  .nav { display: flex; background: #fff0f6; padding: 8px; gap: 6px; border-bottom: 1px solid #ffdeeb; }
+  .nav button { flex: 1; border: none; background: transparent; color: #a61e4d; padding: 10px 6px; border-radius: 12px; font-weight: bold; font-size: 12.5px; cursor: pointer; }
   .nav button.active { background: #e64980; color: #ffffff; }
   .pad { padding: 18px; flex: 1; background: #fff9fb; overflow-y: auto; }
   .center { text-align: center; margin: auto 0; padding: 30px 20px; }
@@ -21,6 +26,15 @@
   .btn { width: 100%; padding: 13px; margin-top: 10px; border: none; border-radius: 14px; background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; font-size: 15px; font-weight: bold; cursor: pointer; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
   .chip { background: #fff0f6; border: 1px solid #f783ac; padding: 6px 11px; border-radius: 18px; font-size: 12px; cursor: pointer; }
+
+  /* Մոդալ պատուհան (Planner Pop-up) */
+  .modal-bg { position: fixed; inset: 0; background: rgba(74, 21, 44, 0.55); display: flex; justify-content: center; align-items: center; padding: 15px; z-index: 999; backdrop-filter: blur(3px); }
+  .modal-win { width: 100%; max-width: 480px; max-height: 90vh; background: #fff9fb; border-radius: 24px; border: 2px solid #ffdeeb; box-shadow: 0 15px 35px rgba(0,0,0,0.25); display: flex; flex-direction: column; overflow: hidden; }
+  .modal-top { background: linear-gradient(90deg, #e64980, #f783ac); color: #ffffff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .modal-top b { font-size: 16px; }
+  .close-btn { background: #ffffff; color: #e64980; border: none; width: 32px; height: 32px; border-radius: 50%; font-weight: bold; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .modal-body { padding: 16px; overflow-y: auto; }
+
   .cal-head { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px; border-radius: 14px; border: 1px solid #ffdeeb; margin-bottom: 10px; }
   .cal-head button { background: #fff0f6; border: none; color: #e64980; font-weight: bold; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
   .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
@@ -42,6 +56,7 @@
 <body>
 
 <div class="box">
+  <!-- Մուտքի էջ -->
   <div id="p1" class="center">
     <div style="font-size:42px">🌸</div>
     <h2 style="color:#e64980">My Steps 2027</h2>
@@ -51,40 +66,22 @@
     <button type="button" class="btn" onclick="doReg()">Գրանցվել ✨</button>
   </div>
 
+  <!-- Հիմնական էջ -->
   <div id="p2" class="hide" style="display:flex; flex-direction:column; flex:1;">
     <div class="top">
       <h1>Ողջույն, <span id="userTitle"></span> ✨</h1>
       <p>Քո 2027-ի երազանքների և քայլերի օրագիրը</p>
+      <!-- Առանձին օրացույցի կոճակ -->
+      <button type="button" class="cal-trigger" title="Բացել 2027 պլանավորողը" onclick="togglePlanner(true)">📅</button>
     </div>
 
     <div class="nav">
-      <button type="button" class="active" onclick="openTab('cal', this)">📅 Օրացույց</button>
-      <button type="button" onclick="openTab('dream', this)">👑 Երազանքներ</button>
+      <button type="button" class="active" onclick="openTab('dream', this)">👑 Երազանքներ</button>
       <button type="button" onclick="openTab('chat', this)">💬 Չատ</button>
       <button type="button" onclick="openTab('step', this)">📸 Քայլեր</button>
     </div>
 
-    <div id="t-cal" class="pad">
-      <div class="cal-head">
-        <button type="button" onclick="moveM(-1)">◀</button>
-        <b id="mTitle">Հունվար 2027</b>
-        <button type="button" onclick="moveM(1)">▶</button>
-      </div>
-      <div class="grid7" style="font-size:11px; color:#9c5270; margin-bottom:5px; font-weight:bold;">
-        <div>Երկ</div><div>Երք</div><div>Չրք</div><div>Հնգ</div><div>Ուրբ</div><div>Շբթ</div><div>Կիր</div>
-      </div>
-      <div id="daysBox" class="grid7"></div>
-      <div class="card">
-        <b id="selLabel" style="font-size:13px;">1 Հունվար, 2027</b>
-        <div style="display:flex; gap:6px; margin-top:6px;">
-          <input id="planIn" placeholder="Ավելացնել օրվա պլան..." style="margin:0;">
-          <button type="button" class="btn" style="width:60px; margin:0;" onclick="addPlan()">+</button>
-        </div>
-        <div id="planList"></div>
-      </div>
-    </div>
-
-    <div id="t-dream" class="pad hide">
+    <div id="t-dream" class="pad">
       <div class="card" style="margin-top:0; text-align:center;">
         <b style="color:#e64980; font-size:15px;">Իմ 2027-ի երազանքները 💖</b>
         <div class="chips">
@@ -121,6 +118,35 @@
   </div>
 </div>
 
+<!-- Բացվող Օրացույց-Պլանավորող (Modal) -->
+<div id="plannerModal" class="modal-bg hide" onclick="if(event.target===this) togglePlanner(false)">
+  <div class="modal-win">
+    <div class="modal-top">
+      <b>📅 2027 Պլանավորող</b>
+      <button type="button" class="close-btn" onclick="togglePlanner(false)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="cal-head">
+        <button type="button" onclick="moveM(-1)">◀</button>
+        <b id="mTitle">Հունվար 2027</b>
+        <button type="button" onclick="moveM(1)">▶</button>
+      </div>
+      <div class="grid7" style="font-size:11px; color:#9c5270; margin-bottom:5px; font-weight:bold;">
+        <div>Երկ</div><div>Երք</div><div>Չրք</div><div>Հնգ</div><div>Ուրբ</div><div>Շբթ</div><div>Կիր</div>
+      </div>
+      <div id="daysBox" class="grid7"></div>
+      <div class="card">
+        <b id="selLabel" style="font-size:13px;">1 Հունվար, 2027</b>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <input id="planIn" placeholder="Ավելացնել օրվա պլան..." style="margin:0;">
+          <button type="button" class="btn" style="width:60px; margin:0;" onclick="addPlan()">+</button>
+        </div>
+        <div id="planList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 var MONTHS = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
 var db = {
@@ -131,79 +157,79 @@ var db = {
   posts: []
 };
 
+
 try {
-  var saved = localStorage.getItem("ms2027_v6");
-  if (saved) {
-    var parsed = JSON.parse(saved);
-    if (parsed.user) db.user = parsed.user;
-    if (Array.isArray(parsed.dreams)) db.dreams = parsed.dreams;
-    if (parsed.plans) db.plans = parsed.plans;
-    if (Array.isArray(parsed.msgs)) db.msgs = parsed.msgs;
-    if (Array.isArray(parsed.posts)) db.posts = parsed.posts;
-  }
-} catch (e) {}
-
-function save() {
-  try {
-    localStorage.setItem("ms2027_v6", JSON.stringify(db));
-  } catch (e) {}
+var saved = localStorage.getItem("ms2027_v6");
+if (saved) {
+var parsed = JSON.parse(saved);
+if (parsed.user) db.user = parsed.user;
+if (Array.isArray(parsed.dreams)) db.dreams = parsed.dreams;
+if (parsed.plans) db.plans = parsed.plans;
+if (Array.isArray(parsed.msgs)) db.msgs = parsed.msgs;
+if (Array.isArray(parsed.posts)) db.posts = parsed.posts;
 }
-
+} catch (e) {}
+function save() {
+try {
+localStorage.setItem("ms2027_v6", JSON.stringify(db));
+} catch (e) {}
+}
 var curM = 0;
 var selD = 1;
-
+function togglePlanner(show) {
+var modal = document.getElementById("plannerModal");
+if (show) {
+drawCal();
+modal.classList.remove("hide");
+} else {
+modal.classList.add("hide");
+}
+}
 function dateKey(m, d) {
-  var mm = (m + 1 < 10 ? "0" : "") + (m + 1);
-  var dd = (d < 10 ? "0" : "") + d;
-  return "2027-" + mm + "-" + dd;
+var mm = (m + 1 < 10 ? "0" : "") + (m + 1);
+var dd = (d < 10 ? "0" : "") + d;
+return "2027-" + mm + "-" + dd;
 }
-
 function showMain() {
-  document.getElementById("p1").classList.add("hide");
-  document.getElementById("p2").classList.remove("hide");
-  document.getElementById("userTitle").textContent = db.user;
-  drawCal();
-  drawDreams();
-  drawChat();
-  drawPosts();
+document.getElementById("p1").classList.add("hide");
+document.getElementById("p2").classList.remove("hide");
+document.getElementById("userTitle").textContent = db.user;
+drawCal();
+drawDreams();
+drawChat();
+drawPosts();
 }
-
 function doReg() {
-  var n = document.getElementById("uName").value.trim();
-  var p = document.getElementById("uPass").value.trim();
-  if (!n || !p) {
-    alert("Գրիր անունդ և գաղտնաբառը 🌸");
-    return;
-  }
-  db.user = n;
-  save();
-  showMain();
+var n = document.getElementById("uName").value.trim();
+var p = document.getElementById("uPass").value.trim();
+if (!n || !p) {
+alert("Գրիր անունդ և գաղտնաբառը 🌸");
+return;
 }
-
+db.user = n;
+save();
+showMain();
+}
 function openTab(tab, btn) {
-  var btns = document.querySelectorAll(".nav button");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.remove("active");
-  }
-  btn.classList.add("active");
-  document.getElementById("t-cal").classList.add("hide");
-  document.getElementById("t-dream").classList.add("hide");
-  document.getElementById("t-chat").classList.add("hide");
-  document.getElementById("t-step").classList.add("hide");
-  document.getElementById("t-" + tab).classList.remove("hide");
+var btns = document.querySelectorAll(".nav button");
+for (var i = 0; i < btns.length; i++) {
+btns[i].classList.remove("active");
 }
-
+btn.classList.add("active");
+document.getElementById("t-dream").classList.add("hide");
+document.getElementById("t-chat").classList.add("hide");
+document.getElementById("t-step").classList.add("hide");
+document.getElementById("t-" + tab).classList.remove("hide");
+}
 function moveM(step) {
-  curM = (curM + step + 12) % 12;
-  selD = 1;
-  drawCal();
+curM = (curM + step + 12) % 12;
+selD = 1;
+drawCal();
 }
-
 function drawCal() {
-  document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
-  var box = document.getElementById("daysBox");
-  box.innerHTML = "";
-
+document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
+var box = document.getElementById("daysBox");
+box.innerHTML = "";
 var first = new Date(2027, curM, 1).getDay();
 var off = first === 0 ? 6 : first - 1;
 var total = new Date(2027, curM + 1, 0).getDate();
@@ -407,5 +433,4 @@ showMain();
  </script>
 </body>
 </html>
-
 
