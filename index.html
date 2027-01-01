@@ -122,21 +122,17 @@
 </div>
 
 <script>
-window.onerror = function(msg, url, line) {
-  alert("Սխալ կոդի մեջ (տող " + line + "): " + msg);
-};
-
-var MONTHS = new Array("Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր");
+var MONTHS = ["Հունվար","Փետրվար","Մարտ","Ապրիլ","Մայիս","Հունիս","Հուլիս","Օգոստոս","Սեպտեմբեր","Հոկտեմբեր","Նոյեմբեր","Դեկտեմբեր"];
 var db = {
   user: "",
-  dreams: new Array(),
+  dreams: [],
   plans: {},
-  msgs: new Array({ s: "bot", t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։" }),
-  posts: new Array()
+  msgs: [{ s: "bot", t: "Բարև՜ 💕 Այստեղ կարող ես գրել քո մտքերն ու նպատակները։" }],
+  posts: []
 };
 
 try {
-  var saved = localStorage.getItem("ms2027_v5");
+  var saved = localStorage.getItem("ms2027_v6");
   if (saved) {
     var parsed = JSON.parse(saved);
     if (parsed.user) db.user = parsed.user;
@@ -149,7 +145,7 @@ try {
 
 function save() {
   try {
-    localStorage.setItem("ms2027_v5", JSON.stringify(db));
+    localStorage.setItem("ms2027_v6", JSON.stringify(db));
   } catch (e) {}
 }
 
@@ -204,10 +200,10 @@ function moveM(step) {
 }
 
 function drawCal() {
+  document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
+  var box = document.getElementById("daysBox");
+  box.innerHTML = "";
 Use code with caution.
-document.getElementById("mTitle").textContent = MONTHS[curM] + " 2027";
-var box = document.getElementById("daysBox");
-box.innerHTML = "";
 var first = new Date(2027, curM, 1).getDay();
 var off = first === 0 ? 6 : first - 1;
 var total = new Date(2027, curM + 1, 0).getDate();
@@ -235,7 +231,7 @@ var key = dateKey(curM, selD);
 document.getElementById("selLabel").textContent = selD + " " + MONTHS[curM] + ", 2027";
 var list = document.getElementById("planList");
 list.innerHTML = "";
-var items = db.plans[key] || new Array();
+var items = db.plans[key] || [];
 for (var i = 0; i < items.length; i++) {
 (function(idx) {
 var row = document.createElement("div");
@@ -262,7 +258,7 @@ var inp = document.getElementById("planIn");
 var val = inp.value.trim();
 if (!val) return;
 var key = dateKey(curM, selD);
-if (!db.plans[key]) db.plans[key] = new Array();
+if (!db.plans[key]) db.plans[key] = [];
 db.plans[key].push(val);
 inp.value = "";
 save();
@@ -326,11 +322,11 @@ inp.value = "";
 save();
 drawChat();
 setTimeout(function() {
-var replies = new Array(
+var replies = [
 "Հիանալի միտք է ✨ Շարունակիր նույն տեմպով։",
 "Փոքր քայլերը 2027-ին մեծ արդյունք են տալիս 💖",
 "Գրանցիր սա նաև օրացույցում, որ չմոռանաս 🌸"
-);
+];
 var reply = replies[db.msgs.length % replies.length];
 db.msgs.push({ s: "bot", t: reply });
 save();
@@ -381,7 +377,7 @@ function addPost() {
 var txtEl = document.getElementById("stepTxt");
 var fileEl = document.getElementById("stepImg");
 var text = txtEl.value.trim();
-var file = fileEl.files && fileEl.files.item(0);
+var file = fileEl.files && fileEl.files[0];
 if (!text && !file) {
 alert("Գրիր քայլդ կամ ընտրիր նկար 📸");
 return;
@@ -408,3 +404,4 @@ finishPost("");
 if (db.user) {
 showMain();
 }
+
